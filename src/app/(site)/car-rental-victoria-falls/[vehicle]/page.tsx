@@ -18,6 +18,21 @@ export async function generateStaticParams() {
   return slugs.map(({ slug }) => ({ vehicle: slug }));
 }
 
+// A short (~150 character) description built from the vehicle's spec fields, so search results
+// show seats, drive and mileage instead of a cut-off paragraph. The long CMS description still
+// appears on the page itself. Airport or lodge delivery is stated in the car rental FAQs.
+function vehicleMetaDescription(vehicle: Vehicle): string {
+  const spec = (label: string) => vehicle.specs?.find((s) => s.label === label)?.value?.trim();
+  const seats = spec("Seats");
+  const drive = spec("Drive")?.replace(/\bAuto\b/, "automatic").replace(/\bManual Diesel\b/, "manual diesel");
+  const unlimited = spec("Kms")?.toLowerCase() === "unlimited";
+  const facts = [seats ? `${seats} seats` : null, drive, unlimited ? "unlimited kilometres" : null].filter(Boolean);
+  if (facts.length === 0) {
+    return `Rent the ${vehicle.name} in Victoria Falls from Eden Car Rental, delivered to the airport or your lodge. Send your dates for a quote.`;
+  }
+  return `Rent the ${vehicle.name} in Victoria Falls from Eden Car Rental: ${facts.join(", ")}, delivered to the airport or your lodge.`;
+}
+
 export async function generateMetadata({
   params,
 }: {
@@ -27,7 +42,7 @@ export async function generateMetadata({
   const vehicle = await sanityFetch<Vehicle | null>({ query: VEHICLE_BY_SLUG_QUERY, params: { slug } });
   if (!vehicle) return {};
   const title = `${vehicle.name} Rental in Victoria Falls`;
-  const description = `Rent the ${vehicle.name} — ${vehicle.subtitle} — from Eden Car Rental in Victoria Falls. ${vehicle.description ?? ""}`.trim();
+  const description = vehicleMetaDescription(vehicle);
   return {
     title,
     description,
@@ -135,6 +150,16 @@ export default async function VehiclePage({ params }: { params: Promise<{ vehicl
                 </p>
               </MountReveal>
             )}
+
+            <MountReveal delay={0.185} className="mb-10">
+              <p className="m-0 text-[15px] leading-relaxed text-muted">
+                Driving yourself? Read our{" "}
+                <Link href="/driving-in-zimbabwe" className="text-gold underline underline-offset-2">
+                  guide to driving in Zimbabwe
+                </Link>{" "}
+                for roadblocks, night driving, the rainy season and fuel.
+              </p>
+            </MountReveal>
 
             {vehicle.faqs && vehicle.faqs.length > 0 && (
               <MountReveal delay={0.19} className="mb-10">

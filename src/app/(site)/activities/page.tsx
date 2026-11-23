@@ -15,7 +15,7 @@ import type { ActivitiesPageSettings, SiteSettings } from "@/sanity/lib/types";
 export const metadata: Metadata = {
   title: "Victoria Falls Adventure Activities & Activity Packages",
   description:
-    "Bungee jumping, white-water rafting, jet boat, the Zambezi Spectacular helicopter flight, river cruises and cultural experiences at Victoria Falls — adrenaline activities, combo deals and discounted activity packages, message us for current rates.",
+    "Bungee jumping, white-water rafting, jet boat, helicopter flights, river cruises and cultural experiences at Victoria Falls, plus combo deals and packages.",
   keywords: [
     "Victoria Falls helicopter flight of angels",
     "Zambezi Spectacular helicopter flight",

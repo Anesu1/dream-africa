@@ -9,8 +9,9 @@ import { VEHICLES_QUERY } from "@/sanity/lib/queries";
 import type { Vehicle } from "@/sanity/lib/types";
 
 // Road advice on this page comes from two official sources (linked on the page), checked
-// 17 Nov 2026. Rental requirements come from the car rental page's CMS FAQs. Nothing here
-// states a price, a speed limit or a required-equipment list: none of those is confirmed.
+// 17 Nov 2026; the rainy-season and wildlife-on-roads points were added from the same two
+// sources on 23 Nov 2026. Rental requirements come from the car rental page's CMS FAQs. Nothing
+// here states a price, a speed limit or a required-equipment list: none of those is confirmed.
 const FCDO_URL = "https://www.gov.uk/foreign-travel-advice/zimbabwe/safety-and-security";
 const CANADA_URL = "https://travel.gc.ca/destinations/zimbabwe";
 
@@ -36,6 +37,11 @@ const FAQS = [
     question: "Is it safe to drive at night in Zimbabwe?",
     answer:
       "Official travel advice from the UK and Canada says to avoid it, especially outside the main towns. Most roads have no street lights, and pedestrians, animals and vehicles without working lights are hard to see after dark.",
+  },
+  {
+    question: "Can you drive in Zimbabwe during the rainy season?",
+    answer:
+      "Yes, but plan for slower journeys. The rains fall roughly from November to March or April. Heavy rain and flooding can damage roads, make some impassable and damage bridges, according to UK and Canadian travel advice. Check the forecast and your route before you set off, and never drive into floodwater.",
   },
   {
     question: "Do I need an International Driving Permit to drive in Zimbabwe?",
@@ -119,7 +125,8 @@ export default async function DrivingInZimbabwePage() {
             <p>
               Both the UK and Canadian governments advise against driving after dark, particularly outside the main
               towns. Most roads have no street lights, and at night you share them with pedestrians, stray livestock
-              and vehicles or cyclists without lights.
+              and vehicles or cyclists without lights. Canada&apos;s advice adds that wild animals also roam some
+              major roads.
             </p>
             <p className="mt-4">
               In practice, work out when you need to leave to reach your lodge or camp in daylight, and leave some
@@ -141,6 +148,23 @@ export default async function DrivingInZimbabwePage() {
                 what rental insurance covers on gravel roads
               </Link>{" "}
               before you go.
+            </p>
+          </Reveal>
+
+          <Reveal>
+            <h2 className="mb-4 font-subheading text-2xl font-medium text-ink sm:text-3xl">
+              Driving in the rainy season
+            </h2>
+            <p>
+              Zimbabwe&apos;s rains fall roughly from November to March or April: the UK advice gives November to
+              April, Canada&apos;s November to March. Heavy rain and seasonal flooding can damage roads and bridges
+              and make some roads impassable for a time, so a drive that is easy in the dry months can take longer.
+            </p>
+            <p className="mt-4">
+              Before a longer drive, check the weather forecast and ask your lodge or camp how the access roads are.
+              Slow down on wet tar, watch for new potholes, and turn back rather than drive into water when you
+              can&apos;t see how deep it is. If your route includes gravel or park roads in the wet months, tell us
+              when you enquire and we&apos;ll suggest a vehicle to suit.
             </p>
           </Reveal>
 

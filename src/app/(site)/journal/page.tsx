@@ -6,7 +6,8 @@ import type { JournalPostSummary } from "@/sanity/lib/types";
 
 export const metadata: Metadata = {
   title: "Journal — Field Notes from Victoria Falls",
-  description: "Travel tips, border-crossing notes and guide field reports from Africa Dream Adventures' Victoria Falls team.",
+  description:
+    "Victoria Falls travel guides: renting a car, self-driving to Hwange and Chobe, border crossings, activities and when to visit, written by our local team.",
   alternates: { canonical: "/journal" },
 };
 
