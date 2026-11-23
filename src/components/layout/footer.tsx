@@ -78,6 +78,7 @@ export default function Footer({ siteSettings }: { siteSettings: SiteSettings })
             </a>
             <Link href="/services" className="transition-colors hover:text-gold">All Services</Link>
             <Link href="/legal" className="transition-colors hover:text-gold">Legal</Link>
+            <Link href="/photo-credits" className="transition-colors hover:text-gold">Photo Credits</Link>
           </div>
         </div>
       </div>

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import MountReveal from "@/components/ui/mount-reveal";
 import Reveal from "@/components/ui/reveal";
 
@@ -73,8 +74,13 @@ export default function LegalPage() {
             >
               Google&apos;s privacy policy
             </a>
-            . We don&apos;t use advertising cookies. Some photography is served from Unsplash&apos;s servers, which
-            may log standard request data (like your IP address) the same way any image host does.
+            . We don&apos;t use advertising cookies. Some photography is served from Sanity&apos;s image servers
+            (cdn.sanity.io), which may log standard request data (like your IP address) the same way any image host
+            does. Credits for photos we use from Wikimedia Commons are on our{" "}
+            <Link href="/photo-credits" className="text-gold underline">
+              photo credits
+            </Link>{" "}
+            page.
           </p>
 
           <h2>Questions</h2>

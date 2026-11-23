@@ -10,7 +10,7 @@ export default function FinalCta({ siteName, whatsapp }: { siteName: string; wha
     <section className="relative overflow-hidden px-6 py-32 sm:px-10 sm:py-44">
       <div className="absolute inset-0">
         <Image
-          src="https://images.unsplash.com/photo-1489493887464-892be6d1daae?w=2400&q=80&auto=format&fit=crop"
+          src="/images/commons/zambezi-sunset-cruise.jpg"
           alt=""
           fill
           className="object-cover"

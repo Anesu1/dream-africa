@@ -6,17 +6,20 @@ import { motion, useScroll, useTransform, type MotionValue } from "framer-motion
 
 const FRAMES = [
   {
-    image: "https://images.unsplash.com/photo-1549366021-9f761d450615?w=2000&q=80&auto=format&fit=crop",
+    image: "/images/commons/zambezi-sunset-zimbabwe.jpg",
+    alt: "The sun setting over the Zambezi River in Zimbabwe, with tree-covered islands and river boats in the distance",
     caption: "Guides born on this river",
     body: "Every guide on our roster grew up between Hwange and the Falls — they read the bush the way you read a street sign.",
   },
   {
-    image: "https://images.unsplash.com/photo-1577971132997-c10be9372519?w=2000&q=80&auto=format&fit=crop",
+    image: "/images/commons/hwange-elephant-herd.jpg",
+    alt: "A herd of elephants drinking at a waterhole in Hwange National Park, Zimbabwe",
     caption: "Six guests, never more",
     body: "Small groups and private departures, so the herd you're watching never has another vehicle in the frame.",
   },
   {
-    image: "https://images.unsplash.com/photo-1508672019048-805c876b67e2?w=2000&q=80&auto=format&fit=crop",
+    image: "/images/commons/hwange-elephant-zebra-waterhole.jpg",
+    alt: "An elephant chasing a zebra across the dusty edge of a waterhole in Hwange National Park",
     caption: "Access most operators can't get",
     body: "Fourteen years of relationships with Parks and private concessions open camps that never appear on a public site.",
   },
@@ -45,7 +48,7 @@ function GalleryFrame({
 
   return (
     <motion.div style={{ opacity }} className="absolute inset-0">
-      <Image src={frame.image} alt={frame.caption} fill className="object-cover" sizes="100vw" />
+      <Image src={frame.image} alt={frame.alt} fill className="object-cover" sizes="100vw" />
       <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/10 to-ink/30" />
       <div className="relative z-10 mx-auto flex h-full max-w-[1440px] items-end px-6 pb-24 sm:px-10">
         <motion.div style={{ y: textY }} className="max-w-xl text-paper">

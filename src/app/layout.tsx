@@ -39,7 +39,7 @@ const BASE_URL = SITE_URL;
 const DEFAULT_TITLE = "Victoria Falls Car Rental, Tours & Safaris | Africa Dream Adventures";
 const DEFAULT_DESCRIPTION =
   "Premium car rental, 4x4 hire, private tours and safaris in Victoria Falls, Zimbabwe. Explore Victoria Falls, Hwange and the Zambezi with Africa Dream Adventures.";
-const SOCIAL_IMAGE = "https://images.unsplash.com/photo-1516426122078-c23e76319801?w=1200&h=630&q=80&auto=format&fit=crop";
+const SOCIAL_IMAGE = "/images/commons/og-victoria-falls.jpg";
 
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
@@ -65,7 +65,7 @@ export const metadata: Metadata = {
       "Premium car rental, 4x4 hire, private tours and safaris in Victoria Falls, Zimbabwe.",
     type: "website",
     locale: "en_ZW",
-    images: [{ url: SOCIAL_IMAGE, width: 1200, height: 630, alt: DEFAULT_TITLE }],
+    images: [{ url: SOCIAL_IMAGE, width: 1200, height: 630, alt: "Victoria Falls seen from the Zimbabwe side" }],
   },
   twitter: {
     card: "summary_large_image",

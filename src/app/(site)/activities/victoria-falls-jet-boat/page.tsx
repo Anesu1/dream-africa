@@ -120,8 +120,8 @@ export default async function JetBoatPage() {
         <MountReveal delay={0.1} className="my-12 overflow-hidden rounded-sm border border-line">
           <div className="relative h-[380px] w-full sm:h-[520px]">
             <Image
-              src="https://cdn.sanity.io/images/7zk2mk45/production/b9b184f59b139dff44222388104dd39643f14972-1080x608.jpg"
-              alt="Jet boat activity on the Zambezi near Victoria Falls"
+              src="/images/commons/zambezi-gorge-below-victoria-falls.jpg"
+              alt="The Zambezi River churning through the rocky gorge below Victoria Falls in the dry season"
               fill
               priority
               className="object-cover"
