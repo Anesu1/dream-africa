@@ -36,9 +36,11 @@ const spaceGrotesk = Space_Grotesk({
 // real domain is live. Falls back to a placeholder so this doesn't silently resolve
 // canonical/OG URLs against the wrong host.
 const BASE_URL = SITE_URL;
-const DEFAULT_TITLE = "Victoria Falls Car Rental, Tours & Safaris | Africa Dream Adventures";
+// The home page is the brand's umbrella page. Car hire searches are targeted by /car-rental-victoria-falls,
+// so the home title leads with the brand instead of competing with that page for "car rental".
+const DEFAULT_TITLE = "Africa Dream Adventures: Victoria Falls Tours & Car Hire";
 const DEFAULT_DESCRIPTION =
-  "Premium car rental, 4x4 hire, private tours and safaris in Victoria Falls, Zimbabwe. Explore Victoria Falls, Hwange and the Zambezi with Africa Dream Adventures.";
+  "Victoria Falls tours, Hwange and Chobe safaris, Zambezi activities and car hire from Eden Car Rental, our self-drive and chauffeur service in Zimbabwe.";
 const SOCIAL_IMAGE = "/images/commons/og-victoria-falls.jpg";
 
 export const metadata: Metadata = {
@@ -62,7 +64,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: DEFAULT_TITLE,
     description:
-      "Premium car rental, 4x4 hire, private tours and safaris in Victoria Falls, Zimbabwe.",
+      "Victoria Falls tours, Hwange and Chobe safaris, Zambezi activities and car hire in Zimbabwe.",
     type: "website",
     locale: "en_ZW",
     images: [{ url: SOCIAL_IMAGE, width: 1200, height: 630, alt: "Victoria Falls seen from the Zimbabwe side" }],

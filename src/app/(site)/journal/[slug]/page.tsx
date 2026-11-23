@@ -12,6 +12,14 @@ import { sanityFetch } from "@/sanity/lib/fetch";
 import { JOURNAL_POST_BY_SLUG_QUERY, JOURNAL_POST_SLUGS_QUERY } from "@/sanity/lib/queries";
 import type { JournalPost } from "@/sanity/lib/types";
 
+// Some posts carry a publishedAt earlier than the document itself existed. Never show a date before
+// the post was really created, and base "Updated" on Sanity's own last-edit time.
+function postDates(post: JournalPost) {
+  const published = [post.publishedAt, post.createdAt].filter(Boolean).sort().at(-1) ?? post.publishedAt;
+  const updated = [published, post.updatedAt].filter(Boolean).sort().at(-1) ?? published;
+  return { published, updated };
+}
+
 export async function generateStaticParams() {
   // Build-time only — runs outside any request scope, so it can't use sanityFetch
   // (which reads draftMode() via next/headers). Always fetches the published dataset.
@@ -35,7 +43,8 @@ export async function generateMetadata({
       title: post.title,
       description: post.excerpt,
       type: "article",
-      publishedTime: post.publishedAt,
+      publishedTime: postDates(post).published,
+      modifiedTime: postDates(post).updated,
       images: [{ url: post.image, width: 1200, height: 500, alt: post.title }],
     },
     twitter: {
@@ -61,7 +70,7 @@ export default async function JournalPostPage({ params }: { params: Promise<{ sl
           ? "activities"
           : "general";
 
-  const updatedLabel = new Date(post.publishedAt).toLocaleDateString("en-US", { month: "long", year: "numeric" });
+  const updatedLabel = new Date(postDates(post).updated).toLocaleDateString("en-GB", { month: "long", year: "numeric" });
 
   return (
     <>

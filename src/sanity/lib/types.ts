@@ -139,6 +139,9 @@ export type JournalPost = JournalPostSummary & {
   body: PortableTextBlock[];
   primaryCta?: CtaLink;
   publishedAt: string;
+  /** Sanity system fields: when the document was really created and last edited. */
+  createdAt?: string;
+  updatedAt?: string;
 };
 
 export type ItineraryDay = { rangeLabel: string; title: string; description: string; link?: CtaLink };

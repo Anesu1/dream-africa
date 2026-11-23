@@ -158,6 +158,8 @@ export const JOURNAL_POST_BY_SLUG_QUERY = defineQuery(`*[_type == "journalPost" 
   "image": image.asset->url,
   primaryCta,
   publishedAt,
+  "createdAt": _createdAt,
+  "updatedAt": _updatedAt,
 }`);
 
 export const ITINERARIES_QUERY = defineQuery(`*[_type == "itineraryPage"] | order(order asc) {

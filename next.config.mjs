@@ -2,14 +2,16 @@
 const nextConfig = {
   outputFileTracingRoot: import.meta.dirname,
   images: {
-    remotePatterns: [{ protocol: "https", hostname: "images.unsplash.com" }],
-    // This environment's outbound connectivity to Unsplash is unreliable under concurrent
-    // load for Next's server-side fetch-and-resize step (500s/504s when multiple images
-    // optimize at once, confirmed by direct testing against /_next/image). Unoptimized
-    // makes next/image render a direct <img src>, so the browser fetches it itself.
-    // Revisit once deployed to real production infra — this is a sandbox-specific limit,
-    // not necessarily true of the eventual hosting environment.
-    unoptimized: true,
+    remotePatterns: [
+      { protocol: "https", hostname: "images.unsplash.com" },
+      { protocol: "https", hostname: "cdn.sanity.io" },
+    ],
+    // Next's server-side resize step (/_next/image) isn't used: it was unreliable here, and on
+    // Cloudflare Workers it needs extra setup. The custom loader asks Sanity's and Unsplash's own
+    // CDNs for the right width and a modern format instead, so the browser still fetches images
+    // directly but no longer downloads full-size originals (the 48px logo was a 1080px JPEG).
+    loader: "custom",
+    loaderFile: "./src/lib/image-loader.ts",
   },
   async redirects() {
     // /rentals moved to /car-rental-victoria-falls — permanent redirect so
