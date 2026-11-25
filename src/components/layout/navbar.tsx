@@ -6,6 +6,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import MagneticButton from "@/components/ui/magnetic-button";
+import { telHref } from "@/lib/contact";
 import { whatsappLink } from "@/lib/whatsapp";
 import type { SiteSettings } from "@/sanity/lib/types";
 
@@ -416,7 +417,7 @@ export default function Navbar({ siteSettings }: { siteSettings: SiteSettings })
                 {/* Direct Contact Row */}
                 <div className="grid grid-cols-2 gap-2 text-[11px] font-semibold uppercase tracking-[0.14em]">
                   <a
-                    href={`tel:${siteSettings.whatsapp}`}
+                    href={telHref(siteSettings.phone ?? `+${siteSettings.whatsapp}`)}
                     className="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-lg border border-line bg-paper hover:bg-ink/5 transition-colors text-ink"
                   >
                     <svg

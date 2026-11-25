@@ -23,7 +23,8 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
         name={siteSettings.name}
         description={siteSettings.tagline}
         address={siteSettings.address}
-        telephone={siteSettings.whatsapp}
+        telephone={siteSettings.phone ?? `+${siteSettings.whatsapp}`}
+        email={siteSettings.email}
       />
       <LoadingScreen siteSettings={siteSettings} />
       <Cursor />

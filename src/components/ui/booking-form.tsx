@@ -3,6 +3,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import type { FormEvent, ReactNode } from "react";
 import Link from "next/link";
+import { telHref, type ContactInfo } from "@/lib/contact";
 import { tripQuoteMessage, whatsappLink } from "@/lib/whatsapp";
 
 type Status = "idle" | "submitting" | "success" | "error";
@@ -99,6 +100,7 @@ export default function BookingForm({
   messagePlaceholder,
   whatsapp,
   pageUrl,
+  contact,
 }: {
   division: Division;
   /** The specific tour this form sits on — sent with the enquiry so it's never ambiguous. */
@@ -109,6 +111,8 @@ export default function BookingForm({
   /** When set (with pageUrl), the form offers WhatsApp as an alternative that carries the details entered. */
   whatsapp?: string;
   pageUrl?: string;
+  /** Direct routes offered when a send fails, so the visitor is never stuck. */
+  contact?: ContactInfo;
 }) {
   const uid = useId();
   const [status, setStatus] = useState<Status>("idle");
@@ -473,13 +477,37 @@ export default function BookingForm({
         {formError && (
           <p className="m-0 text-sm text-gold">
             {formError}
-            {status === "error" && canWhatsApp && (
+            {status === "error" && (canWhatsApp || contact?.whatsapp || contact?.phone || contact?.email) && (
               <>
                 {" "}
-                You can also{" "}
-                <a href={waHref} target="_blank" rel="noopener noreferrer" data-wa-location="enquiry_form_error" className="underline underline-offset-2">
-                  send these details on WhatsApp
-                </a>
+                Or reach us directly:{" "}
+                {(canWhatsApp || contact?.whatsapp) && (
+                  <a
+                    href={canWhatsApp ? waHref : whatsappLink(contact!.whatsapp!, item ? `Hi, I'd like to ask about the ${item}.` : "Hi, I'd like to plan a trip.")}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-wa-location="enquiry_form_error"
+                    className="underline underline-offset-2"
+                  >
+                    {canWhatsApp ? "send these details on WhatsApp" : "WhatsApp"}
+                  </a>
+                )}
+                {contact?.phone && (
+                  <>
+                    {", call "}
+                    <a href={telHref(contact.phone)} className="underline underline-offset-2">
+                      {contact.phone}
+                    </a>
+                  </>
+                )}
+                {contact?.email && (
+                  <>
+                    {", or email "}
+                    <a href={`mailto:${contact.email}`} className="whitespace-nowrap underline underline-offset-2">
+                      {contact.email}
+                    </a>
+                  </>
+                )}
                 .
               </>
             )}

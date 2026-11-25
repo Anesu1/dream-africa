@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import ContactDetails from "@/components/ui/contact-details";
 import { usePathname } from "next/navigation";
 import { whatsappLink } from "@/lib/whatsapp";
 import type { SiteSettings } from "@/sanity/lib/types";
@@ -32,6 +33,11 @@ export default function Footer({ siteSettings }: { siteSettings: SiteSettings })
             <p className="max-w-[300px] text-sm leading-relaxed text-white/55">
               {isRentals ? siteSettings.brandRentals.parentNote : siteSettings.tagline} {siteSettings.address}.
             </p>
+            <ContactDetails
+              contact={{ phone: siteSettings.phone, email: siteSettings.email, whatsapp: siteSettings.whatsapp }}
+              whatsappMessage={`Hi ${brand.name}, I'd like to plan a trip.`}
+              className="mt-6 text-white/70"
+            />
           </div>
 
           <div>

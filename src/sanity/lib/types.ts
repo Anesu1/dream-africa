@@ -24,6 +24,8 @@ export type SiteSettings = {
   founded: number;
   copyright: string;
   whatsapp: string;
+  phone?: string;
+  email?: string;
   brandSafaris: Brand;
   brandRentals: Brand;
   navLinks: NavLink[];

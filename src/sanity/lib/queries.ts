@@ -9,6 +9,8 @@ export const SITE_SETTINGS_QUERY = defineQuery(`*[_type == "siteSettings"][0]{
   founded,
   copyright,
   whatsapp,
+  phone,
+  email,
   "brandSafaris": brandSafaris${brandProjection},
   "brandRentals": brandRentals${brandProjection},
   navLinks[]{ label, href },

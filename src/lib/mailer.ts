@@ -163,7 +163,11 @@ function notificationHtml(data: EnquiryEmailData) {
 
 export async function sendEnquiryEmail(data: EnquiryEmailData, whatsapp: string): Promise<{ sent: boolean }> {
   if (!isConfigured()) {
-    console.log("[enquiry] Resend not configured (RESEND_API_KEY / ENQUIRY_TO_EMAIL) — not sending, logging only.", data);
+    // Logged without the visitor's details. On Cloudflare these must be set as runtime
+    // Variables/Secrets on the Worker, not only as build variables.
+    console.error(
+      `[enquiry] Email not configured — RESEND_API_KEY ${process.env.RESEND_API_KEY ? "set" : "MISSING"}, ENQUIRY_TO_EMAIL ${process.env.ENQUIRY_TO_EMAIL ? "set" : "MISSING"}. ${data.division} enquiry not delivered.`,
+    );
     return { sent: false };
   }
 
@@ -185,14 +189,17 @@ export async function sendEnquiryEmail(data: EnquiryEmailData, whatsapp: string)
     }),
   ]);
 
-  if (notification.status === "rejected") {
-    console.error("[enquiry] Failed to send business notification:", notification.reason);
-  }
-  if (confirmation.status === "rejected") {
-    console.error("[enquiry] Failed to send customer confirmation:", confirmation.reason);
-  }
+  // Resend resolves with { error } when it rejects a send (bad key, unverified sender, invalid
+  // recipient) rather than throwing, so a fulfilled promise alone doesn't mean it was sent.
+  const failure = (r: typeof notification) =>
+    r.status === "rejected" ? r.reason : r.value.error ? r.value.error : null;
+
+  const notificationError = failure(notification);
+  const confirmationError = failure(confirmation);
+  if (notificationError) console.error("[enquiry] Business notification not sent:", notificationError);
+  if (confirmationError) console.error("[enquiry] Customer confirmation not sent:", confirmationError);
 
   // The business notification is the one that actually matters for the lead —
   // treat that as the source of truth for whether this "sent" successfully.
-  return { sent: notification.status === "fulfilled" };
+  return { sent: !notificationError };
 }

@@ -24,6 +24,22 @@ export default defineType({
       validation: (r) => r.required().regex(/^\d+$/, { name: "digits only" }),
     }),
     defineField({
+      group: "general",
+      name: "phone",
+      title: "Phone number",
+      description: "Shown on the site and used for click-to-call. International format with spaces, e.g. +263 71 633 7133.",
+      type: "string",
+      validation: (r) => r.regex(/^\+\d[\d ]{6,}$/, { name: "international format" }),
+    }),
+    defineField({
+      group: "general",
+      name: "email",
+      title: "Enquiries email",
+      description: "Shown on the site as a direct contact. Enquiry-form emails are delivered via the ENQUIRY_TO_EMAIL server setting, not this field.",
+      type: "string",
+      validation: (r) => r.email(),
+    }),
+    defineField({
       group: "brands",
       name: "brandSafaris",
       title: "Safaris brand",

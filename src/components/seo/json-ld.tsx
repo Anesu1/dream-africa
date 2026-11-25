@@ -41,11 +41,14 @@ export function OrganizationJsonLd({
   description,
   address,
   telephone,
+  email,
 }: {
   name: string;
   description: string;
   address?: string;
+  /** International format, e.g. "+263 71 633 7133". */
   telephone?: string;
+  email?: string;
 }) {
   const siteUrl = SITE_URL;
   const data = {
@@ -55,7 +58,8 @@ export function OrganizationJsonLd({
     description,
     areaServed: ["Victoria Falls", "Hwange", "Zambezi", "Zimbabwe"],
     ...(address ? { address } : {}),
-    ...(telephone ? { telephone: `+${telephone}` } : {}),
+    ...(telephone ? { telephone } : {}),
+    ...(email ? { email } : {}),
     ...(siteUrl ? { url: siteUrl } : {}),
   };
 
