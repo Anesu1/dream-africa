@@ -112,7 +112,7 @@ export default function Navbar({ siteSettings }: { siteSettings: SiteSettings })
           <Link
             href="/"
             className="group flex items-center gap-2.5 sm:gap-3 transition-transform duration-200 active:scale-[0.98]"
-            aria-label={`${brand.name} Home`}
+            aria-label={`${brand.name} ${isRentals ? "Victoria Falls Car Hire" : "Victoria Falls Safaris"}, home page`}
           >
             <div className="relative overflow-hidden rounded-md border border-white/10 shadow-xs">
               <Image

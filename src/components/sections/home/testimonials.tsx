@@ -36,16 +36,23 @@ export default function Testimonials({ testimonials }: { testimonials: Testimoni
           </AnimatePresence>
         </div>
 
-        <div className="mt-10 flex justify-center gap-3">
+        {/* Each dot sits in a 24px tap target; the visible dot and the 20px spacing are unchanged. */}
+        <div className="mt-10 flex justify-center gap-1">
           {testimonials.map((_, i) => (
             <button
               key={i}
               type="button"
               onClick={() => setIndex(i)}
               aria-label={`Show testimonial ${i + 1}`}
-              className="h-1.5 rounded-full transition-all duration-300"
-              style={{ width: i === index ? 28 : 8, background: i === index ? "var(--gold)" : "var(--line)" }}
-            />
+              aria-current={i === index ? "true" : undefined}
+              className="flex h-6 min-w-6 items-center justify-center"
+            >
+              <span
+                aria-hidden="true"
+                className="block h-1.5 rounded-full transition-all duration-300"
+                style={{ width: i === index ? 28 : 8, background: i === index ? "var(--gold)" : "var(--line)" }}
+              />
+            </button>
           ))}
         </div>
 

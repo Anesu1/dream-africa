@@ -234,3 +234,40 @@ export function AutoRentalJsonLd({
 
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />;
 }
+
+// Journal posts. Dates are the same ones the page shows ("Updated ...") and sends to Open Graph,
+// and the publisher is the site's own business name from site settings.
+export function ArticleJsonLd({
+  headline,
+  description,
+  image,
+  url,
+  datePublished,
+  dateModified,
+  publisherName,
+}: {
+  headline: string;
+  description: string;
+  image: string;
+  url: string;
+  datePublished?: string;
+  dateModified?: string;
+  publisherName: string;
+}) {
+  const publisher = { "@type": "Organization", name: publisherName, url: SITE_URL };
+  const data = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline,
+    description,
+    image,
+    url,
+    mainEntityOfPage: url,
+    ...(datePublished ? { datePublished } : {}),
+    ...(dateModified ? { dateModified } : {}),
+    author: publisher,
+    publisher,
+  };
+
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />;
+}
