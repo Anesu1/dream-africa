@@ -21,7 +21,7 @@ import type {
 } from "@/sanity/lib/types";
 
 export const metadata: Metadata = {
-  title: "Our Services — Safaris, Activities & Car Rental",
+  title: "Victoria Falls Safaris, Activities & Car Rental",
   description:
     "Everything Africa Dream Adventures offers from one Victoria Falls base — guided safaris and day trips, adventure activities, self-drive car rental, and ready-made trip itineraries.",
   keywords: [
@@ -52,7 +52,7 @@ export default async function ServicesPage() {
       image: safariPage.heroImage,
       href: "/safaris",
       cta: "Explore Safaris",
-      links: tours.slice(0, 3).map((t) => ({ label: t.title, href: `/safaris/${t.slug}` })),
+      links: tours.map((t) => ({ label: t.title, href: `/safaris/${t.slug}` })),
     },
     {
       key: "activities",
@@ -64,7 +64,8 @@ export default async function ServicesPage() {
       cta: "See All Activities",
       links: [
         { label: "Adventure Activities & Pricing", href: "/activities" },
-        { label: "Activity Packages & Combos", href: "/activities#activity-directory" },
+        { label: "Victoria Falls Activity Packages", href: "/activities/packages" },
+        { label: "Victoria Falls Jet Boat", href: "/activities/victoria-falls-jet-boat" },
       ],
     },
     {
@@ -75,7 +76,7 @@ export default async function ServicesPage() {
       image: rentalsPage.heroImage,
       href: "/car-rental-victoria-falls",
       cta: "Browse the Fleet",
-      links: vehicles.slice(0, 3).map((v) => ({ label: v.name, href: `/car-rental-victoria-falls/${v.slug}` })),
+      links: vehicles.map((v) => ({ label: v.name, href: `/car-rental-victoria-falls/${v.slug}` })),
     },
     {
       key: "itineraries",
@@ -101,11 +102,12 @@ export default async function ServicesPage() {
             className="m-0 mb-6 font-display font-semibold uppercase leading-[1.15] tracking-tight"
             style={{ fontSize: "clamp(28px, 4vw, 48px)" }}
           >
-            One base in Victoria Falls, <span className="text-gold">every way to explore it.</span>
+            Victoria Falls Safaris, <span className="text-gold">Activities &amp; Car Rental</span>
           </h1>
           <p className="m-0 text-[17px] leading-relaxed text-muted">
-            Africa Dream Adventures runs guided safaris and adventure activities; Eden Car Rental, our self-drive
-            division, handles the vehicles. Message us once and we'll plan across both.
+            Victoria Falls safaris, activities and car rental, arranged by one team based at 21 Livingstone Way,
+            Victoria Falls. Africa Dream Adventures runs guided safaris and adventure activities; Eden Car Rental, our
+            self-drive division, handles the vehicles. Message us once and we&apos;ll plan across both.
           </p>
         </MountReveal>
       </section>
@@ -153,6 +155,58 @@ export default async function ServicesPage() {
             </Reveal>
           ))}
         </div>
+      </section>
+
+      <section className="mx-auto max-w-[1440px] px-6 pb-28 sm:px-10">
+        <Reveal className="max-w-[68ch]">
+          <h2 className="m-0 mb-5 font-subheading text-2xl font-medium">How booking works</h2>
+          <div className="flex flex-col gap-4 text-[15px] leading-relaxed text-muted">
+            <p className="m-0">
+              Every safari, activity and rental is quoted for your dates and group rather than sold at one fixed rate.
+              Tell us what you&apos;d like to do, your dates, the number of adults and children and where you&apos;re
+              staying, using the form below or WhatsApp, and we come back with availability and a quote.
+            </p>
+            <p className="m-0">
+              <span className="font-medium text-ink">Car rental.</span> Vehicles are met at Victoria Falls Airport
+              ready to go or delivered to your lodge. Drive yourself with unlimited kilometres, or book our chauffeur
+              service for a dedicated driver for the length of your stay. Cross-border paperwork for South Africa,
+              Zambia, Botswana and Namibia is prepared before you collect. Before you set off, read our guide to{" "}
+              <Link href="/driving-in-zimbabwe" className="text-gold underline underline-offset-2">
+                driving in Zimbabwe
+              </Link>
+              .
+            </p>
+            <p className="m-0">
+              <span className="font-medium text-ink">Safaris and day trips.</span> Choose from{" "}
+              {tours.map((t, i) => (
+                <span key={t.slug}>
+                  <Link href={`/safaris/${t.slug}`} className="text-gold underline underline-offset-2">
+                    {t.title}
+                  </Link>
+                  {i < tours.length - 2 ? ", " : i === tours.length - 2 ? " and " : ""}
+                </span>
+              ))}
+              , or combine several with self-drive days using one of our{" "}
+              <Link href="/itineraries" className="text-gold underline underline-offset-2">
+                suggested itineraries
+              </Link>
+              .
+            </p>
+            <p className="m-0">
+              <span className="font-medium text-ink">Activities.</span> Bungee jumping, white-water rafting, jet boat
+              runs, the Zambezi Spectacular helicopter flight and sunset cruises can be booked on their own or as one of
+              our{" "}
+              <Link href="/activities/packages" className="text-gold underline underline-offset-2">
+                activity packages
+              </Link>
+              ; message us for current rates. For planning help, browse{" "}
+              <Link href="/journal" className="text-gold underline underline-offset-2">
+                our field notes from Victoria Falls
+              </Link>
+              .
+            </p>
+          </div>
+        </Reveal>
       </section>
 
       <BookingSection

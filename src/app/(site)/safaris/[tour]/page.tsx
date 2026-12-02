@@ -65,6 +65,12 @@ export default async function TourPage({ params }: { params: Promise<{ tour: str
 
   const related = allTours.filter((t) => t.slug !== tour.slug).slice(0, 3);
   const tripName = `${tour.title} from Victoria Falls`;
+  // Highlights for the opening sentence; group-size numbers are left out (not yet confirmed by the operator).
+  const leadHighlights = (tour.highlights ?? [])
+    .filter((h) => !/guests?\b.*\bmax|max(imum)?\b.*guests?/i.test(h))
+    .map((h) => (/^[A-Z]{2}/.test(h) ? h : h.charAt(0).toLowerCase() + h.slice(1)));
+  const joinList = (items: string[]) =>
+    items.length < 2 ? items.join("") : `${items.slice(0, -1).join(", ")} and ${items[items.length - 1]}`;
   const pageUrl = `${SITE_URL}/safaris/${tour.slug}`;
   const hasItinerary = Boolean(tour.itinerarySteps && tour.itinerarySteps.length > 0);
   // Border tours need nationalities up front — entry and re-entry documents depend on them.
@@ -118,6 +124,13 @@ export default async function TourPage({ params }: { params: Promise<{ tour: str
         <div className="grid gap-12 sm:grid-cols-[1fr_260px]">
           <div>
             <MountReveal delay={0.15} className="mb-10">
+              {tour.slug !== "chobe-day-trip" && (
+                <p className="mb-5 max-w-[60ch] text-[17px] leading-relaxed text-ink">
+                  {tripName} is planned and quoted by {siteSettings.name}, based at {siteSettings.address}.
+                  {tour.duration ? ` The trip takes ${tour.duration.toLowerCase()}` : ""}
+                  {tour.duration && leadHighlights.length > 0 ? `, and its highlights are ${joinList(leadHighlights)}.` : tour.duration ? "." : ""}
+                </p>
+              )}
               <p className="mb-8 max-w-[60ch] text-[17px] leading-relaxed text-muted">{tour.description}</p>
               <div className="flex flex-col gap-3 sm:flex-row">
                 <a
@@ -182,6 +195,40 @@ export default async function TourPage({ params }: { params: Promise<{ tour: str
                 </p>
               </MountReveal>
             )}
+
+            <MountReveal delay={0.19} className="mb-12">
+              <h2 className="mb-4 font-subheading text-xl font-medium">Booking the {tour.title} from Victoria Falls</h2>
+              <div className="flex max-w-[60ch] flex-col gap-4 text-[15px] leading-relaxed text-muted">
+                <p className="m-0">
+                  We quote each booking rather than publish one fixed rate. Send your preferred dates, the number of
+                  adults and children and where you&apos;re staying, through{" "}
+                  <a href="#enquire" className="text-gold underline underline-offset-2">
+                    the enquiry form on this page
+                  </a>{" "}
+                  or on WhatsApp, and we confirm availability and pickup arrangements with your quote. Ask us which fees
+                  are included, and about deposit and cancellation terms, before you confirm.
+                </p>
+                <p className="m-0">
+                  Building a longer trip? See our{" "}
+                  <Link href="/itineraries" className="text-gold underline underline-offset-2">
+                    suggested Zimbabwe itineraries
+                  </Link>
+                  , add{" "}
+                  <Link href="/activities" className="text-gold underline underline-offset-2">
+                    Victoria Falls adventure activities
+                  </Link>
+                  , keep a vehicle for the days in between with{" "}
+                  <Link href="/car-rental-victoria-falls" className="text-gold underline underline-offset-2">
+                    car rental in Victoria Falls
+                  </Link>
+                  , or compare{" "}
+                  <Link href="/safaris" className="text-gold underline underline-offset-2">
+                    all our safaris and day trips
+                  </Link>
+                  .
+                </p>
+              </div>
+            </MountReveal>
 
             {related.length > 0 && (
               <MountReveal delay={0.2}>

@@ -72,6 +72,22 @@ export default async function VehiclePage({ params }: { params: Promise<{ vehicl
 
   const related = allVehicles.filter((v) => v.slug !== vehicle.slug).slice(0, 3);
 
+  // Facts for the "Hiring the … in Victoria Falls" section, all taken from the vehicle's own specs and FAQs.
+  const rentalsBrand = siteSettings.brandRentals?.name ?? siteSettings.name;
+  const spec = (label: string) => vehicle.specs.find((s) => s.label === label)?.value;
+  const seats = spec("Seats");
+  const driveSpec = spec("Drive") ?? "";
+  const unlimited = /unlimited/i.test(spec("Kms") ?? "");
+  const gearbox = /auto/i.test(driveSpec) ? "an automatic gearbox" : /manual/i.test(driveSpec) ? "a manual gearbox" : "";
+  const driveText = [
+    /4×4|4x4/i.test(driveSpec) ? "four-wheel drive" : /awd/i.test(driveSpec) ? "all-wheel drive" : "",
+    gearbox,
+    /diesel/i.test(driveSpec) ? "a diesel engine" : "",
+  ].filter(Boolean);
+  const parkReady = /4×4|4x4/i.test(driveSpec);
+  // The sedan and X-Trail pages say they are for town and tarred roads, not park tracks.
+  const townOnly = !parkReady && (vehicle.category === "SUV" || /sedan/i.test(vehicle.slug)) && /auto/i.test(driveSpec);
+
   return (
     <>
       <article className="mx-auto max-w-[1000px] px-6 py-28 sm:px-10 sm:py-40">
@@ -123,6 +139,14 @@ export default async function VehiclePage({ params }: { params: Promise<{ vehicl
 
         <div className="grid gap-12 sm:grid-cols-[1fr_260px]">
           <div>
+            <MountReveal delay={0.12}>
+              <p className="mb-6 max-w-[60ch] text-[17px] leading-relaxed text-ink">
+                {vehicle.name} rental in Victoria Falls comes from {rentalsBrand}, the vehicle-hire division of{" "}
+                {siteSettings.name}, based at {siteSettings.address}. We meet you at Victoria Falls Airport with the{" "}
+                {vehicle.name} ready to go or deliver it to your lodge, and any cross-border paperwork is prepared before
+                you collect it.
+              </p>
+            </MountReveal>
             {vehicle.description && (
               <MountReveal delay={0.15}>
                 <p className="mb-10 max-w-[60ch] text-[17px] leading-relaxed text-muted">{vehicle.description}</p>
@@ -159,6 +183,74 @@ export default async function VehiclePage({ params }: { params: Promise<{ vehicl
                 </Link>{" "}
                 for roadblocks, night driving, the rainy season and fuel.
               </p>
+            </MountReveal>
+
+            <MountReveal delay={0.186} className="mb-10">
+              <h2 className="mb-4 font-subheading text-xl font-medium">Hiring the {vehicle.name} in Victoria Falls</h2>
+              <div className="flex max-w-[60ch] flex-col gap-4 text-[15px] leading-relaxed text-muted">
+                <p className="m-0">
+                  The {vehicle.name} has {[seats ? `${seats} seats` : "", ...driveText].filter(Boolean).join(", ")}
+                  {unlimited ? ", and your hire comes with unlimited kilometres" : ""}. You can drive it yourself or ask for one of our drivers:
+                  our chauffeur service gives you a dedicated driver for the length of your stay, day or night.
+                </p>
+                <p className="m-0">
+                  <span className="font-medium text-ink">What you need to hire it.</span> A valid licence held for two
+                  years, in English or with an international permit, plus your passport. Tell us the drivers&apos; ages
+                  when you enquire. See{" "}
+                  <Link href="/journal/documents-needed-rent-car-zimbabwe" className="text-gold underline underline-offset-2">
+                    the documents you need to rent a car in Zimbabwe
+                  </Link>
+                  .
+                </p>
+                <p className="m-0">
+                  <span className="font-medium text-ink">Where you can take it.</span>{" "}
+                  {parkReady ? (
+                    <>
+                      It is a 4×4 built for the drive to Hwange: roughly two hours by road to the main entrance, tarred
+                      most of the way, then gravel and sand inside the park (
+                      <Link href="/journal/driving-victoria-falls-to-hwange" className="text-gold underline underline-offset-2">
+                        driving from Victoria Falls to Hwange
+                      </Link>
+                      ).{" "}
+                    </>
+                  ) : townOnly ? (
+                    <>
+                      It suits Victoria Falls town and tarred roads; for park tracks such as Hwange, choose the{" "}
+                      <Link href="/car-rental-victoria-falls/toyota-fortuner" className="text-gold underline underline-offset-2">
+                        Toyota Fortuner
+                      </Link>{" "}
+                      or{" "}
+                      <Link href="/car-rental-victoria-falls/hilux-double-cab" className="text-gold underline underline-offset-2">
+                        Hilux Double Cab
+                      </Link>
+                      .{" "}
+                    </>
+                  ) : null}
+                  Cross-border trips into South Africa, Zambia, Botswana and Namibia are permitted: we prepare the
+                  cross-border letter, third-party insurance and carbon tax paperwork before collection. Read{" "}
+                  <Link href="/journal/rental-car-zimbabwe-to-zambia" className="text-gold underline underline-offset-2">
+                    driving a rental car from Zimbabwe to Zambia
+                  </Link>{" "}
+                  before you plan a crossing.
+                </p>
+                <p className="m-0">
+                  <span className="font-medium text-ink">How the price is worked out.</span> Rates depend on the vehicle,
+                  your rental dates and length, and any cross-border requirements, so send your dates for a quote. We
+                  confirm the fuel policy and the deposit for your specific booking. Compare the rest of the{" "}
+                  <Link href="/car-rental-victoria-falls" className="text-gold underline underline-offset-2">
+                    car rental fleet in Victoria Falls
+                  </Link>
+                  , or add{" "}
+                  <Link href="/safaris" className="text-gold underline underline-offset-2">
+                    a guided safari
+                  </Link>{" "}
+                  or{" "}
+                  <Link href="/activities" className="text-gold underline underline-offset-2">
+                    activities at the Falls
+                  </Link>{" "}
+                  to your trip.
+                </p>
+              </div>
             </MountReveal>
 
             {vehicle.faqs && vehicle.faqs.length > 0 && (
