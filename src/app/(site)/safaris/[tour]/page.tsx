@@ -127,8 +127,8 @@ export default async function TourPage({ params }: { params: Promise<{ tour: str
               {tour.slug !== "chobe-day-trip" && (
                 <p className="mb-5 max-w-[60ch] text-[17px] leading-relaxed text-ink">
                   {tripName} is planned and quoted by {siteSettings.name}, based at {siteSettings.address}.
-                  {tour.duration ? ` The trip takes ${tour.duration.toLowerCase()}` : ""}
-                  {tour.duration && leadHighlights.length > 0 ? `, and its highlights are ${joinList(leadHighlights)}.` : tour.duration ? "." : ""}
+                  {tour.duration ? ` The trip takes ${tour.duration.toLowerCase()}.` : ""}
+                  {leadHighlights.length > 0 ? ` Highlights: ${joinList(leadHighlights)}.` : ""}
                 </p>
               )}
               <p className="mb-8 max-w-[60ch] text-[17px] leading-relaxed text-muted">{tour.description}</p>
