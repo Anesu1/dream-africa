@@ -25,6 +25,29 @@ function sized(url: string, params: string) {
   return `${url}?${params}&auto=format`;
 }
 
+// Four tours have CMS descriptions of 76–92 characters, short for a search snippet. For those, add the
+// highlights shown on the page that the description doesn't already mention (never group sizes, which
+// the operator hasn't confirmed), then the duration if it is still short. Only repeats what the page says.
+function metaDescription(tour: Tour) {
+  const description = tour.description ?? "";
+  if (description.length >= 120) return description;
+  const words = new Set(description.toLowerCase().match(/[a-z]+/g) ?? []);
+  const extra = (tour.highlights ?? [])
+    .filter((h) => !/guests?\b.*\bmax|max(imum)?\b.*guests?/i.test(h))
+    .filter((h) => {
+      const first = h.toLowerCase().match(/[a-z]+/)?.[0] ?? "";
+      return first.length < 4 || !words.has(first);
+    })
+    .map((h) => (/^[A-Z]{2}/.test(h) ? h : h.charAt(0).toLowerCase() + h.slice(1)));
+  let text = description;
+  if (extra.length > 0) {
+    const list = extra.length < 2 ? extra[0] : `${extra.slice(0, -1).join(", ")} and ${extra[extra.length - 1]}`;
+    text += ` Highlights: ${list}.`;
+  }
+  if (text.length < 120 && tour.duration) text += ` Duration: ${tour.duration}. We quote for your dates.`;
+  return text.length > 160 ? description : text;
+}
+
 export async function generateMetadata({
   params,
 }: {
@@ -35,20 +58,21 @@ export async function generateMetadata({
   if (!tour) return {};
   const title = `${tour.title} from Victoria Falls`;
   const socialImage = sized(tour.image, "w=1200&h=630&fit=crop");
+  const description = metaDescription(tour);
   return {
     title,
-    description: tour.description,
+    description,
     alternates: { canonical: `/safaris/${tour.slug}` },
     openGraph: {
       title,
-      description: tour.description,
+      description,
       url: `/safaris/${tour.slug}`,
       images: [{ url: socialImage, width: 1200, height: 630, alt: tour.imageAlt ?? title }],
     },
     twitter: {
       card: "summary_large_image",
       title,
-      description: tour.description,
+      description,
       images: [socialImage],
     },
   };
@@ -187,11 +211,38 @@ export default async function TourPage({ params }: { params: Promise<{ tour: str
                 <p className="m-0 text-[15px] leading-relaxed">
                   <span className="font-subheading text-lg font-medium">Rather explore Hwange yourself?</span>
                   <br />
-                  Our 4x4 fleet is built for exactly this route —{" "}
+                  The Hilux Double Cab and Toyota Fortuner in our{" "}
                   <Link href="/car-rental-victoria-falls" className="text-gold underline underline-offset-2">
-                    see the self-drive vehicles
-                  </Link>
-                  .
+                    car rental fleet in Victoria Falls
+                  </Link>{" "}
+                  are 4x4s suited to the park&apos;s gravel tracks. Read{" "}
+                  <Link href="/journal/driving-victoria-falls-to-hwange" className="text-gold underline underline-offset-2">
+                    driving from Victoria Falls to Hwange
+                  </Link>{" "}
+                  for what the road is like, and our{" "}
+                  <Link href="/journal/self-drive-safari-zimbabwe-guide" className="text-gold underline underline-offset-2">
+                    self-drive safari guide for Zimbabwe
+                  </Link>{" "}
+                  for route, documents and fuel planning.
+                </p>
+              </MountReveal>
+            )}
+
+            {tour.slug === "chobe-day-trip" && (
+              <MountReveal delay={0.18} className="mb-10 rounded-sm border border-line bg-off-white p-6">
+                <p className="m-0 text-[15px] leading-relaxed">
+                  <span className="font-subheading text-lg font-medium">Rather drive to Chobe yourself?</span>
+                  <br />
+                  Our{" "}
+                  <Link href="/journal/victoria-falls-to-chobe-self-drive-guide" className="text-gold underline underline-offset-2">
+                    self-drive guide from Victoria Falls to Chobe
+                  </Link>{" "}
+                  covers the Kazungula border, the cross-border paperwork for a rental car and which vehicle to take.
+                  Compare the 4x4s on our{" "}
+                  <Link href="/car-rental-victoria-falls" className="text-gold underline underline-offset-2">
+                    car rental in Victoria Falls
+                  </Link>{" "}
+                  page.
                 </p>
               </MountReveal>
             )}
